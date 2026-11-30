@@ -74,6 +74,7 @@ button.val::after { content: " ⧉"; opacity: .6; }
 
 .urlrow { display: flex; gap: 8px; align-items: center; }
 .urlrow code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; padding: 6px 8px; background: var(--soft); color: var(--fg); }
+#p1, #p2 { white-space: normal; line-height: 1.45; }
 .btn { display: inline-flex; align-items: center; justify-content: center; padding: 7px 12px; border-radius: 9px;
   background: transparent; color: var(--accent); border: 1px solid var(--line); font-weight: 600; font-size: .8rem; cursor: pointer; font-family: var(--body); }
 .btn:focus-visible, button.val:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -114,6 +115,9 @@ a { color: var(--accent); }
       <h2>Switch banao: "Exam Mode" shortcut</h2>
       <p class="why">Ye shortcut iCloud me ek file <code>exam.txt</code> ko ON/OFF karta hai. Yahi asli switch hai.</p>
     </div></div>
+    <div class="tip"><b>iOS 27, sabse aasan:</b> Shortcuts → <b>+</b> → <b>Describe a Shortcut</b> box me ye paste karo, phir neeche wale steps se match kar lo:
+      <div class="urlrow" style="margin-top:6px"><code id="p1">Make a shortcut named Exam Mode. Get the file exam.txt from the Shortcuts folder in iCloud Drive (don't stop if it doesn't exist). If its text contains ON, save the text OFF to Shortcuts/exam.txt (overwrite, don't ask where) and show notification "Exam Mode OFF". Otherwise save the text ON to Shortcuts/exam.txt (overwrite, don't ask where) and show notification "Exam Mode ON".</code><button class="btn" data-copy-el="p1">Copy</button></div>
+      Describe nahi dikhta (Apple Intelligence nahi hai) to haath se banao:</div>
     <ol class="acts">
       <li><b>Shortcuts</b> app → <b>+</b> → upar naam: <button class="val" data-copy="Exam Mode">Exam Mode</button></li>
       <li>Action add karo <span class="act">Get File from Folder</span><div class="indent">
@@ -160,8 +164,13 @@ a { color: var(--accent); }
       <h2>Blocker: app khulte hi bahar</h2>
       <p class="why">Jab <code>exam.txt</code> me ON hai, Instagram/YouTube/game kholte hi Home Screen pe wapas.</p>
     </div></div>
+    <div class="tip"><b>iOS 27 me Automation tab nahi hai.</b> Trigger ab shortcut ke andar hi lagta hai:
+      Shortcuts → <b>+</b> → naam <button class="val" data-copy="Exam Blocker">Exam Blocker</button> → action search me <b>App</b> type karo → trigger <b>"When [app] is opened"</b> chuno → Instagram, YouTube, Snapchat, games select karo. Phir neeche wale actions (4 se 7) add karo.
+      Agar shortcut chalne se pehle puchne ka option dikhe (Ask Before Running / Confirm), use <b>OFF</b> rakho.
+      <div class="urlrow" style="margin-top:6px"><code id="p2">Make a shortcut named Exam Blocker that runs automatically when Instagram, YouTube, Snapchat, X, Reddit or any game is opened, without asking. It gets the file exam.txt from the Shortcuts folder in iCloud Drive (don't stop if it doesn't exist). If its text contains ON, show notification "Exam Mode ON hai bhai. Padh le" and go to the Home Screen.</code><button class="btn" data-copy-el="p2">Copy</button></div>
+      Ye text <b>Describe a Shortcut</b> me bhi paste kar sakte ho.</div>
     <ol class="acts">
-      <li>Shortcuts → <b>Automation</b> tab → <b>+</b> → <b>App</b></li>
+      <li><i>(iOS 18 jaisa purana iOS)</i> Shortcuts → <b>Automation</b> tab → <b>+</b> → <b>App</b></li>
       <li><b>Choose</b> → Instagram, YouTube, Snapchat, X, Reddit, Facebook, saare games → <b>Done</b></li>
       <li><b>Is Opened</b> ✓ · <b>Run Immediately</b> ✓ · <b>Notify When Run: OFF</b> → Next → <b>New Blank Automation</b></li>
       <li><span class="act">Get File from Folder</span> → Shortcuts, <button class="val" data-copy="exam.txt">exam.txt</button>, Error If Not Found: <b>OFF</b></li>
@@ -171,7 +180,7 @@ a { color: var(--accent); }
         <div><span class="act">Go to Home Screen</span></div></div></li>
       <li>Done.</li>
     </ol>
-    <div class="tip"><b>Zaroori:</b> automation kholke neeche ▶︎ (play) dabake <b>ek baar khud chalao</b> aur file permission pe <b>Always Allow</b> do. Warna pehli baar chupchap fail ho jaata hai.</div>
+    <div class="tip"><b>Zaroori:</b> shortcut/automation kholke neeche ▶︎ (play) dabake <b>ek baar khud chalao</b> aur file permission pe <b>Always Allow</b> do. Warna pehli baar chupchap fail ho jaata hai.</div>
     <div class="tip"><b>Test:</b> Switch ON karo → Instagram kholo → turant Home Screen. Switch OFF → Instagram normal khulega.</div>
     <label class="check"><input type="checkbox" id="c3"> Instagram ON pe band, OFF pe chalu</label>
   </section>
@@ -219,8 +228,10 @@ a { color: var(--accent); }
   <!-- TROUBLESHOOT -->
   <section class="panel" id="help">
     <h2>Kaam nahi kar raha?</h2>
+    <details><summary>iOS 27 pe koi action/option ka naam alag hai</summary>
+      <p>iOS 27 me Shortcuts redesign hua hai. Action search me naam ka pehla shabd type karo (jaise "Get File", "Save", "Home Screen"). Na mile to <b>Describe a Shortcut</b> wala text use karo, ya us screen ka screenshot bhejo.</p></details>
     <details><summary>Instagram khul jaata hai, automation chalta hi nahi</summary>
-      <p>Automation me <b>Run Immediately</b> on hai? Uske andar ▶︎ dabake ek baar chalaya aur file permission diya? Shortcuts → Automation list me wo automation ON (toggle) hai?</p></details>
+      <p>iOS 27: Exam Blocker shortcut me app wala trigger sabse upar laga hai, aur wo trigger ON hai? Purane iOS: Automation me <b>Run Immediately</b> on hai? Uske andar ▶︎ dabake ek baar chalaya aur file permission diya? Shortcuts → Automation list me wo automation ON (toggle) hai?</p></details>
     <details><summary>Switch dabane pe kuch nahi hota / error</summary>
       <p>Shortcut khol ke dekho: <b>Get File from Folder</b> me Error If Not Found OFF hona chahiye. Save File me Ask Where to Save OFF aur Overwrite ON. Pehli baar permission pe Always Allow.</p></details>
     <details><summary>Switch hamesha ON hi rehta hai</summary>

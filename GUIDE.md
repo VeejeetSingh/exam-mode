@@ -47,7 +47,9 @@ Ek baar chalao, permission pe **Always Allow**. Check: Files → iCloud Drive �
 
 ## 3. Blocker automation
 
-Shortcuts → Automation → **+** → **App** → apps choose karo → **Is Opened**, **Run Immediately**, Notify OFF → New Blank Automation:
+**iOS 27:** Automation tab hat gaya hai. Shortcuts → **+** → naam `Exam Blocker` → action search me **App** → trigger **"When [app] is opened"** → apps select karo → neeche wale actions add karo. "Ask before running" jaisa option dikhe to OFF. Ya **Describe a Shortcut** me website wala text paste karo.
+
+**Purana iOS (18):** Shortcuts → Automation → **+** → **App** → apps choose karo → **Is Opened**, **Run Immediately**, Notify OFF → New Blank Automation:
 
 ```
 Get File from Folder   Shortcuts · exam.txt · Error If Not Found: OFF
